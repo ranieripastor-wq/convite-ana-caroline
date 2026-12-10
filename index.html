@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Convite Ana Caroline</title>
-<meta name="claude:search" content="Convite digital de formatura interativo. Abre com um envelope azul-marinho fechado por um selo de cera dourado com um capelo; ao tocar no selo, o envelope se abre e o convite aparece com data, local, contagem regressiva e botões para ver o mapa e colocar na agenda. Lembra um convite de casamento ou formatura em papel, em versão para celular.">
+<meta name="claude:search" content="Convite digital de formatura interativo. Abre com um envelope azul-marinho fechado por um selo de cera dourado com um capelo; ao tocar no selo, o envelope se abre e o convite aparece com data, local, contagem regressiva e botões para ver o mapa e confirmar presença. Lembra um convite de casamento ou formatura em papel, em versão para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500&family=Pinyon+Script&display=swap">
 <style>
@@ -55,8 +55,8 @@ button{font:inherit;cursor:pointer}
 .card{position:relative;width:min(100vw,calc(100svh*900/1600));aspect-ratio:900/1600;container-type:inline-size;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .photo{display:block;width:min(100vw,calc(100svh*900/1600));aspect-ratio:900/1600}
 .card img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.num{position:absolute;top:56.2%;width:15.44%;height:3.7%;display:grid;place-items:center;color:#fff;font:500 5.4cqw/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
-.hot{position:absolute;left:14.2%;width:71.6%;height:5.3%;border-radius:999px}
+.num{position:absolute;top:49%;width:15.56%;height:3.7%;display:grid;place-items:center;color:#fff;font:500 5.4cqw/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.hot{position:absolute;border-radius:999px}
 .hot:hover,.hot:active{background:rgba(240,215,140,.14)}
 .hot:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .again{margin:10px 0 16px;background:none;border:0;color:#b9c3dc;font-size:14px;text-decoration:underline;min-height:44px}
@@ -78,15 +78,15 @@ button{font:inherit;cursor:pointer}
 <main id="invite" aria-hidden="true">
   <img class="photo" src="foto.jpg" alt="Foto da Ana Caroline sorrindo, segurando o canudo e o capelo. Ana Caroline, Formatura.">
   <article class="card">
-    <img src="convite.jpg" alt="Com muita alegria, convido você para celebrar este dia. Colação de Grau. Quarta-feira, 23 de dezembro, às 19 horas. Espaço Ecoparque. Sua presença vai tornar esse dia ainda mais especial.">
+    <img src="convite.jpg" alt="O dia tão sonhado chegou! Com o coração cheio de alegria e gratidão a Deus, convido você para a minha formatura. A Aninha se formou! Quarta-feira, 23 de dezembro, às 19h. Espaço Ecoparque. Sua presença vai tornar esse dia ainda mais especial. Recepção: Pizzaria Help, R. Antônio Bertoncini, 1735, Mato Alto, Araranguá, SC, 88904-142. Jantar: o consumo será por conta de cada convidado.">
     <div role="timer" aria-label="Contagem regressiva até o grande dia">
-      <b class="num" id="cd" style="left:16.33%">0</b>
-      <b class="num" id="ch" style="left:33.67%">0</b>
-      <b class="num" id="cm" style="left:50.89%">0</b>
+      <b class="num" id="cd" style="left:16%">0</b>
+      <b class="num" id="ch" style="left:33.56%">0</b>
+      <b class="num" id="cm" style="left:50.78%">0</b>
       <b class="num" id="cs" style="left:68.11%">0</b>
     </div>
-    <a class="hot" id="map" style="top:68.8%" target="_blank" rel="noopener" aria-label="Ver no mapa"></a>
-    <a class="hot" id="cal" style="top:75.8%" target="_blank" rel="noopener" aria-label="Colocar na agenda"></a>
+    <a class="hot" id="map" style="left:15%;width:70%;top:59.7%;height:4.7%" target="_blank" rel="noopener" aria-label="Ver no mapa"></a>
+    <a class="hot" id="rsvp" style="left:23.1%;width:53.8%;top:86.05%;height:5.15%" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
   </article>
   <button class="again sans" id="again">Ver o envelope de novo</button>
 </main>
@@ -96,16 +96,14 @@ button{font:inherit;cursor:pointer}
 // edite aqui os dados do convite (o texto visível está na imagem convite.jpg)
 const C = {
   inicio: [2026, 12, 23, 19, 0],   // ano, mês, dia, hora, minuto
-  duracaoHoras: 4,
-  local: 'Espaço Ecoparque'
+  whatsapp: ''   // número para confirmar presença, só dígitos com 55 + DDD
 };
 
 const $ = id => document.getElementById(id);
 const [Y, M, D, h, m] = C.inicio;
-const start = new Date(Y, M - 1, D, h, m), end = new Date(start.getTime() + C.duracaoHoras * 36e5);
+const start = new Date(Y, M - 1, D, h, m);
 $('map').href = 'https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMXgyeG43anF3IhMKDXNhbMOjbyBwYXJxdWUQAhgDiQFEEBYekx2ywQ&lqi=CiBzYWzDo28gY29udGF0byBwYXJxdWUgYXJhcmFuZ3XDoSICEAFI24WPyou8gIAIWiIQABABGAEYAiIYc2Fsw6NvIHBhcnF1ZSBhcmFyYW5ndcOhkgEEcGFyaw&vet=10CAAQoqAOahcKEwjI-tq6x8eYAxUAAAAAHQAAAAAQCg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=br&sa=X&ftid=0x95222f0026ac06db:0xc1b21d931e161044';
-const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
-$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Colação de Grau da Ana Caroline') + '&dates=' + f(start) + '/' + f(end) + '&location=' + encodeURIComponent(C.local);
+if (C.whatsapp) $('rsvp').href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent('Olá! Confirmo minha presença na formatura da Ana Caroline.');
 
 // contagem regressiva: para em zero quando o dia chega
 const tick = () => {
